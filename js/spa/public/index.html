@@ -81,7 +81,12 @@
         clientId: "spa",
       });
 
-      await keycloak.init({ onLoad: "login-required" });
+      await keycloak.init({
+        onLoad: "login-required",
+        // Disable the session status iframe check to avoid third-party cookie restrictions
+        // causing timeout errors in modern browsers.
+        checkLoginIframe: false,
+      });
       showProfile();
     </script>
   </body>

@@ -106,6 +106,12 @@ npm run delete-realm
    npm test
    ````
 
+#### Common browser issue
+
+If you see an error such as `somethingWentWrong` with `Timeout when waiting for 3rd party check iframe message`, your browser is likely blocking third-party cookies required by the login status iframe check.
+
+This quickstart disables that check by setting `checkLoginIframe: false` in `keycloak.init(...)`.
+
 #### Test troubleshooting
 
 If there is error message like `Executable doesn't exist at /home/yournick/.cache/ms-playwright/chromium-1060/chrome-linux/chrome`, it may be needed to first install playwright with this command:
